@@ -12,7 +12,7 @@ A desktop workspace for Windows: terminals, an infinite canvas, a browser, Git a
 [![React](https://img.shields.io/badge/frontend-React%2019-61DAFB?style=flat-square&logo=react&logoColor=black)](src)
 [![Release](https://img.shields.io/github/v/release/JCMB-ME/maquina?style=flat-square&color=8b5cf6)](https://github.com/JCMB-ME/maquina/releases/latest)
 
-[Installer](https://github.com/JCMB-ME/maquina/releases/latest/download/Instalar-Maquina.exe) ·
+[Installer](https://github.com/JCMB-ME/maquina/releases/latest/download/SetUp-Maquina.exe) ·
 [Portable](https://github.com/JCMB-ME/maquina/releases/latest/download/Maquina.exe) ·
 [Releases](https://github.com/JCMB-ME/maquina/releases)
 
@@ -61,7 +61,7 @@ Get both files from the [latest release](https://github.com/JCMB-ME/maquina/rele
 
 | File | Description |
 | --- | --- |
-| `Instalar-Maquina.exe` | Installer. Lets you pick the install folder, creates shortcuts and an uninstall entry, and updates a running copy. |
+| `SetUp-Maquina.exe` | Installer. Lets you pick the install folder, creates shortcuts and an uninstall entry, and updates a running copy. |
 | `Maquina.exe` | Portable build. Single executable, no installation. |
 
 Requires Windows 10 or 11 (x64) with WebView2, which ships with Windows 11.
