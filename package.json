@@ -3,6 +3,7 @@
   "private": true,
   "version": "0.1.0",
   "description": "Maquina: espacio de trabajo de escritorio con terminal, pizarrón infinito, navegador y agentes de IA",
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "dev": "node scripts/buildMarketplaceCatalog.mjs && vite",

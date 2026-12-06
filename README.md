@@ -10,6 +10,7 @@ A desktop workspace for Windows: terminals, an infinite canvas, a browser, Git a
 [![Tauri](https://img.shields.io/badge/Tauri-2-24C8DB?style=flat-square&logo=tauri&logoColor=white)](https://tauri.app)
 [![Rust](https://img.shields.io/badge/backend-Rust-000000?style=flat-square&logo=rust&logoColor=white)](src-tauri)
 [![React](https://img.shields.io/badge/frontend-React%2019-61DAFB?style=flat-square&logo=react&logoColor=black)](src)
+[![License](https://img.shields.io/badge/license-MIT-22c55e?style=flat-square)](LICENSE)
 [![Release](https://img.shields.io/github/v/release/JCMB-ME/maquina?style=flat-square&color=8b5cf6)](https://github.com/JCMB-ME/maquina/releases/latest)
 
 [Installer](https://github.com/JCMB-ME/maquina/releases/latest/download/SetUp-Maquina.exe) ·
@@ -100,3 +101,12 @@ linux/        .desktop entry and integration script for Linux
 - Strict Content Security Policy in production builds.
 - Secrets are kept in the Windows Credential Manager and app settings, never in workspace files.
 - The vault uses its own PIN or password, separate from the rest of the app.
+
+## License
+
+Maquina's source code is released under the [MIT License](LICENSE).
+
+Third-party components keep their own licenses: bundled fonts are under the SIL Open Font License (each
+font folder in `src/assets/fonts/` includes its license), icon sets are listed with their licenses in
+`public/licenses/` and the `SOURCES.md` files under `src/assets/`, and dependencies are covered by their
+respective packages. Product names and logos are trademarks of their owners.
