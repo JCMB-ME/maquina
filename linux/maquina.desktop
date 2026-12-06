@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Maquina
+GenericName=Espacio de trabajo con terminales e IA
+Comment=Terminales, agentes de IA, Git, navegador y notas en un pizarrón infinito
+Exec=@BIN@ %U
+Icon=maquina
+Terminal=false
+Categories=Development;IDE;TerminalEmulator;
+StartupWMClass=maquina

@@ -1,0 +1,19 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "desktop-overlays",
+  "description": "Maquina floating panels: UI snapshot, geometry and actions routed to main. A screenshot of the primary screen for the island's composer, and the machine's battery, CPU, memory, network, system drive space, uptime, busiest process, Wi-Fi network, internet latency and idle time for its resting screens. No terminal, file or credential access.",
+  "windows": ["desktop-dock-*", "desktop-island-*"],
+  "permissions": [
+    "core:event:default",
+    "allow-desktop-overlay-layout",
+    "allow-desktop-overlay-drag",
+    "allow-desktop-overlay-wayland",
+    "allow-desktop-overlay-snapshot",
+    "allow-desktop-overlay-reveal",
+    "allow-desktop-island-dismiss",
+    "allow-desktop-island-screenshot",
+    "allow-desktop-island-vitals",
+    "allow-team-market-quote",
+    "allow-open-external-url"
+  ]
+}

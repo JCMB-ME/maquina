@@ -1,0 +1,16 @@
+node_modules/
+dist/
+target/
+src-tauri/gen/
+src-tauri/extensions/
+src-tauri/extensions-store/
+src-tauri/.toolchain/
+installer/src-tauri/gen/
+release/
+.tmp/
+.env
+.env.*
+*.log
+.DS_Store
+__pycache__/
+*.pyc
