@@ -1,152 +1,102 @@
 <div align="center">
 
-<img src=".github/logo.png" alt="Logo de Maquina" width="168" />
+<img src=".github/logo.png" alt="Maquina logo" width="160" />
 
 # Maquina
 
-**Tu escritorio de trabajo en una sola app: terminal, pizarrón infinito, navegador y un equipo de agentes de IA.**
+A desktop workspace for Windows: terminals, an infinite canvas, a browser, Git and CLI coding agents in one window.
 
-[![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?style=flat-square&logo=windows&logoColor=white)](#-descargar)
+[![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?style=flat-square&logo=windows&logoColor=white)](#download)
 [![Tauri](https://img.shields.io/badge/Tauri-2-24C8DB?style=flat-square&logo=tauri&logoColor=white)](https://tauri.app)
-[![Rust](https://img.shields.io/badge/Rust-backend-000000?style=flat-square&logo=rust&logoColor=white)](src-tauri)
-[![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black)](src)
-[![Versión](https://img.shields.io/github/v/release/JCMB-ME/maquina?style=flat-square&label=versión&color=8b5cf6)](https://github.com/JCMB-ME/maquina/releases/latest)
+[![Rust](https://img.shields.io/badge/backend-Rust-000000?style=flat-square&logo=rust&logoColor=white)](src-tauri)
+[![React](https://img.shields.io/badge/frontend-React%2019-61DAFB?style=flat-square&logo=react&logoColor=black)](src)
+[![Release](https://img.shields.io/github/v/release/JCMB-ME/maquina?style=flat-square&color=8b5cf6)](https://github.com/JCMB-ME/maquina/releases/latest)
 
-[**⬇ Descargar instalador**](https://github.com/JCMB-ME/maquina/releases/latest/download/Instalar-Maquina.exe) &nbsp;·&nbsp;
-[**⬇ Descargar portable**](https://github.com/JCMB-ME/maquina/releases/latest/download/Maquina.exe) &nbsp;·&nbsp;
-[Todas las versiones](https://github.com/JCMB-ME/maquina/releases)
+[Installer](https://github.com/JCMB-ME/maquina/releases/latest/download/Instalar-Maquina.exe) ·
+[Portable](https://github.com/JCMB-ME/maquina/releases/latest/download/Maquina.exe) ·
+[Releases](https://github.com/JCMB-ME/maquina/releases)
 
 </div>
 
 ---
 
-## ✦ Qué es
+## Overview
 
-Maquina reúne en una ventana lo que normalmente vive repartido en diez: terminales que no se cierran, un pizarrón
-donde organizar el trabajo, un navegador, Git, notas y agentes de IA que trabajan contigo. El backend está escrito
-en **Rust** (Tauri 2) y la interfaz en **React 19 + TypeScript**, así que es ligera y arranca rápido.
+Maquina is a [Tauri 2](https://tauri.app) app with a Rust backend and a React 19 + TypeScript frontend running in WebView2.
+Terminal sessions live in a separate host process on top of ConPTY, so they keep running when you switch views or close
+the window. Everything else (Git, file system, browser, voice, agents) is handled natively in Rust and exposed to the UI
+through Tauri commands.
 
-## ✦ Lo que trae
+## Features
 
-<table>
-<tr>
-<td width="50%" valign="top">
+**Terminal**
+- Tabs and split panes for PowerShell, CMD, Git Bash, WSL and SSH, rendered with xterm.js (WebGL).
+- Persistent sessions: the PTY host outlives the UI and restores scrollback on reconnect.
+- Command blocks, history search (`Ctrl+R`), inline images (Kitty graphics protocol) and image paste.
+- Agent launcher for Claude Code, Codex, Gemini CLI, OpenCode and others, with per-agent worktrees, turn history with undo and session resume.
 
-### 🖥️ Terminal
-- Pestañas y paneles divididos con PowerShell, CMD, Git Bash, WSL y SSH.
-- Las sesiones viven en un proceso aparte: **cambiar de vista o cerrar la ventana no mata tus procesos**.
-- Bloques de comandos, búsqueda en el historial (`Ctrl+R`), arreglo con IA y avisos de errores.
-- Imágenes en la terminal (protocolo gráfico Kitty) y pegado de imágenes.
-- Centro de agentes: lanza Claude Code, Codex, Gemini, OpenCode y más; turnos con deshacer, reanudar sesiones y un worktree por agente.
+**Workspaces**
+- Each workspace is an infinite canvas or an auto-tiled grid over the same set of widgets.
+- Widgets: terminal, browser, notes, Mermaid diagrams, code editor, Android apps (scrcpy) and Linux apps (WSL).
 
-</td>
-<td width="50%" valign="top">
+**Agents**
+- Persistent agents with their own role, instructions, model, permissions, working folder and memory.
+- A local MCP server gives agents tools to message each other, ask the user and store memories.
+- Built-in marketplace of agents, skills and MCP integrations.
 
-### 🧩 Espacios
-- **Pizarrón infinito** con zoom y conexiones, o **mosaico** automático, con el mismo contenido.
-- Widgets de terminal, navegador, notas, diagramas (Mermaid), editor y más.
-- Apps de Android dentro del espacio (vía scrcpy) y apps de Linux (AppImage, .deb, .rpm…) a través de WSL.
-- Plantillas de espacio y vistas que se recuerdan.
+**Project panel**
+- File tree with live updates, CodeMirror editor and project-wide search.
+- Git: staging, commits, branches, diffs, history and worktrees.
+- Vault for logins, TOTP codes, API keys and notes, locked with its own PIN.
 
-</td>
-</tr>
-<tr>
-<td valign="top">
+**Other**
+- Offline dictation (Whisper via `whisper-rs`, ONNX models via `sherpa-onnx`, or Hex) and voice conversations with agents.
+- Screen recorder (Windows Graphics Capture, H.264) with an editor that exports MP4 or GIF.
+- Memory cleaner, AI usage meters, several UI styles and color themes.
+- English, Spanish and Simplified Chinese UI.
 
-### 🤖 Bots y equipo de agentes
-- Bots con avatar 3D animado que reaccionan a lo que haces.
-- Un **equipo** de agentes persistentes, cada uno con rol, instrucciones, modelo, permisos y memoria propios.
-- **Marketplace** propio en español: bots listos para usar, habilidades e integraciones MCP.
-- Conexión con apps de mensajería para hablar con tus bots desde fuera.
+## Download
 
-</td>
-<td valign="top">
+Get both files from the [latest release](https://github.com/JCMB-ME/maquina/releases/latest).
 
-### 📁 Proyecto y Git
-- Panel lateral con árbol de archivos en vivo, editor CodeMirror y búsqueda.
-- Git completo: stage, commits, ramas, diffs con color, historial y worktrees.
-- **Bóveda** con bloqueo propio para inicios de sesión, códigos 2FA, claves de API y notas.
-
-</td>
-</tr>
-<tr>
-<td valign="top">
-
-### 🎙️ Voz
-- Dictado **sin conexión** (Hex, Whisper u ONNX) con atajo global.
-- Conversaciones habladas con los agentes.
-- Diccionario personalizado y modo comando para la terminal.
-
-</td>
-<td valign="top">
-
-### 🎬 Y además
-- Grabador de pantalla con editor: zoom automático, cursor suavizado, recortes y exportación a MP4 o GIF.
-- Isla dinámica en el escritorio para dictar, grabar, capturar o poner un temporizador.
-- «Liberar memoria»: limpiador de RAM con modo juego y avisos de fugas.
-- Anillos de uso de IA, varios estilos de interfaz (incluido uno tipo TUI) y temas de color.
-- Interfaz en español, inglés y chino.
-
-</td>
-</tr>
-</table>
-
-## ⬇ Descargar
-
-Ve a la [última versión](https://github.com/JCMB-ME/maquina/releases/latest) y elige uno:
-
-| Archivo | Para qué |
+| File | Description |
 | --- | --- |
-| **`Instalar-Maquina.exe`** | Instalador con la interfaz de Maquina: eliges la carpeta, crea los accesos directos y la entrada para desinstalar. Si Maquina ya está abierta, la actualiza. |
-| **`Maquina.exe`** | Versión portable: un solo archivo, sin instalar nada. Ponlo donde quieras y ábrelo. |
+| `Instalar-Maquina.exe` | Installer. Lets you pick the install folder, creates shortcuts and an uninstall entry, and updates a running copy. |
+| `Maquina.exe` | Portable build. Single executable, no installation. |
 
-**Requisitos:** Windows 10 u 11 de 64 bits con WebView2 (ya viene en Windows 11).
+Requires Windows 10 or 11 (x64) with WebView2, which ships with Windows 11.
 
 > [!NOTE]
-> Los ejecutables no están firmados, así que Windows SmartScreen puede avisarte la primera vez.
-> Pulsa **Más información → Ejecutar de todas formas**.
+> The executables are not code-signed, so SmartScreen may warn on first run. Choose **More info → Run anyway**.
 
-## 🛠️ Compilar desde el código
+## Building from source
 
-**Necesitas:** [Node.js](https://nodejs.org) 20 o superior, [pnpm](https://pnpm.io), [Rust](https://rustup.rs) estable,
-las *Build Tools* de C++ de Visual Studio y [CMake](https://cmake.org). Para el dictado por voz hace falta además
-`libclang` (`pnpm setup:voice` lo instala dentro del proyecto) o LLVM con `LIBCLANG_PATH` definido.
+Requirements: Node.js 20+, [pnpm](https://pnpm.io), stable [Rust](https://rustup.rs), Visual Studio C++ Build Tools and
+[CMake](https://cmake.org). The voice engine needs `libclang`: run `pnpm setup:voice` to install it locally, or install
+LLVM and set `LIBCLANG_PATH`.
 
 ```bash
-# Dependencias
-pnpm install
-
-# Abrir la app en modo desarrollo
-pnpm tauri dev
-
-# Compilar la app
-pnpm tauri build
-
-# Generar los dos ejecutables (portable + instalador) en release/
-pnpm release:portable
+pnpm install            # install frontend dependencies
+pnpm tauri dev          # run the app in development mode
+pnpm tauri build        # production build
+pnpm release:portable   # build Maquina.exe and the installer into release/
 ```
 
-## 🗂️ Estructura
+## Project layout
 
 ```
-src/            Interfaz (React 19 + TypeScript + Tailwind)
-src-tauri/      Backend en Rust: terminales, Git, voz, agentes, navegador, sistema
-public/         Recursos estáticos, iconos y catálogo del marketplace
-marketplace/    Fuente del catálogo del marketplace (se compila con scripts/)
-installer/      El instalador «Instalar Maquina» (su propia app Tauri)
-scripts/        Herramientas de compilación
-linux/          Archivo .desktop y script de integración para Linux
+src/          React frontend (TypeScript, Tailwind CSS, Zustand)
+src-tauri/    Rust backend: PTY host, Git, file system, browser, voice, agents, MCP
+public/       Static assets and the generated marketplace catalog
+marketplace/  Marketplace catalog sources, built by scripts/buildMarketplaceCatalog.mjs
+installer/    The installer, a separate Tauri app that embeds the compressed Maquina.exe
+scripts/      Build tools
+linux/        .desktop entry and integration script for Linux
 ```
 
-## 🔒 Seguridad
+## Security
 
-- Cada comando de Rust está declarado y solo se concede a la ventana principal: las páginas del navegador integrado no pueden llamarlos.
-- CSP estricta en producción.
-- Las claves de API se guardan en los ajustes de la app, nunca dentro de los espacios de trabajo.
-- La bóveda tiene su propio PIN o contraseña, separado del resto de la app.
-
----
-
-<div align="center">
-<sub>Hecho con Rust, React y muchas terminales abiertas.</sub>
-</div>
+- Every Rust command is declared in `src-tauri/build.rs` and granted only to the main window, so pages loaded in the embedded browser cannot call them.
+- Strict Content Security Policy in production builds.
+- Secrets are kept in the Windows Credential Manager and app settings, never in workspace files.
+- The vault uses its own PIN or password, separate from the rest of the app.
